@@ -1,0 +1,59 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-homebrew-analytics"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Homebrew analytics subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-homebrew-analytics"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "homebrew.analytics/list",
+  "homebrew.analytics/get",
+  "homebrew.analytics/schema",
+  "health/check",
+]
+subject_kinds = ["homebrew.analytics"]
+
+[[env]]
+key = "HOMEBREW_ANALYTICS_API_URL"
+description = "Optional Homebrew Formulae API base URL. Defaults to https://formulae.brew.sh/api."
+required = false
+
+[[env]]
+key = "HOMEBREW_ANALYTICS_CATEGORY"
+description = "Optional analytics category: install, install-on-request, or build-error. Defaults to install-on-request."
+required = false
+
+[[env]]
+key = "HOMEBREW_ANALYTICS_DAYS"
+description = "Optional analytics period: 30d, 90d, or 365d. Build-error always uses 30d."
+required = false
+
+[[env]]
+key = "HOMEBREW_ANALYTICS_MIN_COUNT"
+description = "Optional local minimum event-count filter."
+required = false
+
+[[env]]
+key = "HOMEBREW_ANALYTICS_MAX_COUNT"
+description = "Optional local maximum event-count filter."
+required = false
+
+[[env]]
+key = "HOMEBREW_ANALYTICS_LOCAL_QUERY"
+description = "Optional local text query applied to analytics rows after fetch."
+required = false
+
+[[env]]
+key = "HOMEBREW_ANALYTICS_LIMIT"
+description = "Optional maximum analytics row count from 1 to 100. Defaults to 10."
+required = false
